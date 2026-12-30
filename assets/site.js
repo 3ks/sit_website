@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var REPO = "3ks/sit_website";
+  var REPO = "3ks/sit";
   var LANGS = { en: "EN", "zh-CN": "CN", "zh-TW": "TW", ja: "JA", fr: "FR", es: "ES" };
   var root = document.documentElement;
   var store = {
@@ -288,15 +288,15 @@
 
   /* Files each example commit touches: [path, added, deleted]; deleted < 0 marks a new file. */
   var COMMITS = {
-    1: [["frontend/src/features/board/boardDrag.ts", 86, 12], ["frontend/src/styles/44-board-agents.css", 31, 4], ["internal/dispatch/launch.go", 142, 9]],
-    2: [["frontend/src/features/board/boardDrag.ts", 86, 12], ["frontend/src/styles/44-board-agents.css", 31, 4]],
+    1: [["frontend/src/features/access/push.ts", 86, 12], ["frontend/src/styles/92b-phone-home.css", 31, 4], ["internal/chat/snapshot.go", 142, 9]],
+    2: [["frontend/src/features/access/push.ts", 86, 12], ["frontend/src/styles/92b-phone-home.css", 31, 4]],
     3: [["frontend/src/features/graph/graphRender.ts", 24, 6], ["frontend/e2e/chapters/72-graph-reveal.mjs", 58, -1]],
-    4: [["internal/dispatch/launch.go", 142, 9], ["internal/terminal/tmuxsess/session.go", 37, 3]],
+    4: [["internal/chat/snapshot.go", 142, 9], ["frontend/src/features/chat/chatChanges.ts", 37, 3]],
     5: [["internal/fsxfer/transfer.go", 19, 5], ["internal/fsxfer/transfer_test.go", 44, -1]],
     6: [["internal/watcher/watch.go", 73, 118], ["cmd/agent/watch.go", 61, -1], ["cmd/app/service_watch.go", 12, 40]],
-    7: [["VERSION", 1, 1], ["changes/0.1.42/feat-github-publish.md", 8, -1]],
+    7: [["VERSION", 1, 1], ["changes/0.6.0/feat-chat-any-agent.md", 8, -1]],
     8: [["internal/metrics/collector_windows.go", 164, -1], ["cmd/agent/metrics_windows.go", 39, 2]],
-    9: [["cmd/agent/daemon.go", 14, 47], ["internal/agentdist/download.go", 22, 3]]
+    9: [["frontend/src/features/terminal/rest.ts", 14, 47], ["internal/terminal/stream.go", 22, 3]]
   };
   var AVATARS = { Max: ["MX", "#2f8f7a"], Aya: ["AY", "#b0563a"], Lin: ["LN", "#7a55c7"] };
   var gRows = $("g-rows");
@@ -447,112 +447,90 @@
     $("paste-clip").classList.add("show");
   }
 
-  /* ── Workbench: dispatch a Ready card to an agent ─────────────── */
+  /* ── Hero window: the tools on the rail, and Claude's question ─── */
+  var app = $("app"), appChat = $("app-chat");
+  if (app) {
+    var showTool = function (name) {
+      appChat.hidden = name !== "chat";
+      $("app-git").hidden = name !== "git";
+      $("w-tool").textContent = name === "git" ? "Git" : "Chat";
+      $$("#app button.rt").forEach(function (b) {
+        var on = b.dataset.tool === name;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    };
+    var setStep = function (step) {
+      var asks = step === "ask";
+      appChat.dataset.step = step;
+      $("nav-ask").hidden = !asks;
+      $("nav-dot").className = "dot " + (asks ? "ask" : step === "run" ? "run" : "ok");
+      $("c-hint").textContent = step === "deny" ? "Tell Claude what to do instead…" : "Message Claude…";
+    };
+    app.addEventListener("click", function (e) {
+      var tool = e.target.closest("button.rt"), answer = e.target.closest("[data-answer]");
+      if (tool) {
+        // Chat once more, when it is over: from the start
+        if (tool.dataset.tool === "chat" && !appChat.hidden && appChat.dataset.step !== "run") setStep("ask");
+        showTool(tool.dataset.tool);
+      }
+      if (!answer) return;
+      if (answer.dataset.answer === "deny") return setStep("deny");
+      setStep("run");
+      setTimeout(function () { setStep("done"); }, calm ? 0 : 1500);
+    });
+  }
+
+  /* ── Phone: the same question, answered with the thumb ─────────── */
+  var ph = $("ph");
+  if (ph) {
+    var phHome = $("ph-ask").innerHTML;
+    ph.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ph]");
+      if (!b) return;
+      var allowed = b.dataset.ph === "allow";
+      $("ph-ask").hidden = $("ph-need").hidden = true;
+      var c = document.createElement("div");
+      c.className = "ph-card pop";
+      c.innerHTML = '<p><u class="dot run"></u><b>Fix the login page</b><small>10:58</small></p><p class="sub">' + (allowed ? "Running npm test…" : "Looking for another way…") + "</p>";
+      $("ph-work").prepend(c);
+      setTimeout(function () {
+        c.querySelector(".dot").className = "dot ok";
+        c.querySelector(".sub").textContent = allowed ? "Done · 12 tests passed" : "Done · without running it";
+      }, calm ? 0 : 2200);
+      setTimeout(function () { c.remove(); $("ph-ask").innerHTML = phHome; $("ph-ask").hidden = $("ph-need").hidden = false; }, 7000);
+    });
+  }
+
+  /* ── Task cards: a Ready card starts a chat ───────────────────── */
   var wb = $("wb");
   if (wb) {
     var toastTimer;
-    var toast = function (text, warn) {
+    var toast = function (text) {
       var t = $("wb-toast");
-      t.textContent = text; t.hidden = false; t.classList.toggle("warn", !!warn);
+      t.textContent = text; t.hidden = false;
       if (!calm && t.animate) t.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
     };
-    var recount = function () {
-      ["col-ready", "col-doing", "col-review"].forEach(function (id) {
-        $(id).querySelector(".col-h span").textContent = $(id).querySelectorAll(".card").length;
-      });
-    };
-    var setLoad = function (agent, d) {
-      agent.dataset.n = +agent.dataset.n + d;
-      agent.querySelector("small").textContent = agent.dataset.n + "/" + agent.dataset.cap;
-    };
-    var freeAgent = function () {
-      return $$("#wb .agent").filter(function (a) { return +a.dataset.n < +a.dataset.cap; })[0];
-    };
-    var dispatch = function (card, agent) {
-      var title = card.querySelector("b").textContent, name = agent.dataset.agent;
-      if (+agent.dataset.n >= +agent.dataset.cap) {
-        agent.classList.remove("full"); void agent.offsetWidth; agent.classList.add("full");
-        return toast(name + " is busy. Pick an agent with a free slot.", true);
-      }
-      setLoad(agent, 1);
-      var run = document.createElement("div");
-      run.className = "run";
-      run.innerHTML = title + "<span>Working · sit</span>";
-      agent.after(run);
+    var startChat = function (card) {
+      var title = card.querySelector("b").textContent;
       card.removeAttribute("tabindex");
+      card.insertAdjacentHTML("beforeend", '<div class="talk"><u class="dot run"></u><span></span><em>working</em></div>');
+      card.querySelector(".talk span").textContent = title;
       card.classList.add("pop");
-      card.insertAdjacentHTML("beforeend", '<div class="strip"><span class="p">+0</span><span class="m">−0</span><span class="live">working</span></div>');
       $("col-doing").querySelector(".col-h").after(card);
-      recount();
-      toast("Dispatched to " + name + ": worktree and branch created");
-      var add = 0, del = 0, p = card.querySelector(".p"), m = card.querySelector(".m");
-      var tick = setInterval(function () {
-        add += 3 + Math.floor(Math.random() * 14); del += Math.floor(Math.random() * 4);
-        p.textContent = "+" + add; m.textContent = "−" + del;
-      }, 450);
+      ["col-ready", "col-doing"].forEach(function (id) { $(id).querySelector(".col-h span").textContent = $(id).querySelectorAll(".card").length; });
+      toast("Chat started with this card");
       setTimeout(function () {
-        clearInterval(tick);
-        card.querySelector(".live").outerHTML = "<span>tests ok</span>";
-        card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
-        $("col-review").querySelector(".col-h").after(card);
-        run.remove();
-        setLoad(agent, -1);
-        recount();
-        toast("“" + title + "” is ready for review");
-      }, calm ? 1200 : 5200);
+        card.querySelector(".dot").className = "dot ok";
+        card.querySelector(".talk em").textContent = "done";
+      }, calm ? 0 : 5200);
     };
-
-    var drag = null;
-    var ready = $("col-ready");
-    ready.addEventListener("pointerdown", function (e) {
-      var card = e.target.closest(".card");
-      if (!card || e.button > 0) return;
-      drag = { card: card, x: e.clientX, y: e.clientY, ghost: null, over: null };
-    });
-    addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      if (!drag.ghost) {
-        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
-        var r = drag.card.getBoundingClientRect();
-        drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
-        drag.ghost = drag.card.cloneNode(true);
-        drag.ghost.classList.add("ghost");
-        drag.ghost.style.width = r.width + "px";
-        document.body.appendChild(drag.ghost);
-        drag.card.classList.add("lifted");
-        wb.classList.add("dragging");
-      }
-      drag.ghost.style.left = e.clientX - drag.dx + "px";
-      drag.ghost.style.top = e.clientY - drag.dy + "px";
-      var hit = document.elementFromPoint(e.clientX, e.clientY);
-      var agent = hit && hit.closest("#wb .agent");
-      if (drag.over && drag.over !== agent) drag.over.classList.remove("drop");
-      if (agent) agent.classList.add("drop");
-      drag.over = agent;
-    });
-    var drop = function () {
-      if (!drag) return;
-      var d = drag; drag = null;
-      wb.classList.remove("dragging");
-      d.card.classList.remove("lifted");
-      if (d.over) d.over.classList.remove("drop");
-      if (!d.ghost) {                       // a click: send it to the first agent with room
-        var a = freeAgent();
-        return a ? dispatch(d.card, a) : toast("Every agent is busy. The card waits in Ready.", true);
-      }
-      d.ghost.remove();
-      if (d.over) dispatch(d.card, d.over);
-    };
-    addEventListener("pointerup", drop);
-    addEventListener("pointercancel", function () { if (drag && drag.ghost) drag.ghost.remove(); if (drag) { drag.card.classList.remove("lifted"); wb.classList.remove("dragging"); } drag = null; });
-    ready.addEventListener("keydown", function (e) {
-      var card = e.target.closest(".card");
-      if (!card || (e.key !== "Enter" && e.key !== " ")) return;
-      e.preventDefault();
-      var a = freeAgent();
-      if (a) dispatch(card, a); else toast("Every agent is busy. The card waits in Ready.", true);
+    $("col-ready").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) startChat(c); });
+    $("col-ready").addEventListener("keydown", function (e) {
+      var c = e.target.closest(".card");
+      if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startChat(c); }
     });
   }
 
@@ -627,7 +605,7 @@
       showVersion(rel.tag_name);
       if (rel.tag_name) store.set("sit-version", rel.tag_name);
       $$("a[data-asset]").forEach(function (a) {
-        var hit = (rel.assets || []).filter(function (x) { return x.name.slice(-a.dataset.asset.length) === a.dataset.asset; })[0];
+        var hit = (rel.assets || []).filter(function (x) { return x.name.indexOf("sit-agent") !== 0 && x.name.slice(-a.dataset.asset.length) === a.dataset.asset; })[0];
         if (!hit) return;
         a.href = hit.browser_download_url;
         var small = a.querySelector("small");

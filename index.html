@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIT — Worktree-first, remote-native Git workstation</title>
-<meta name="description" content="SIT is a Git desktop client for Windows and macOS. Worktrees are first-class, repositories on servers open over SSH without cloning, and a built-in workbench dispatches coding agents into their own worktrees.">
+<title>SIT — Your code, servers and coding agents in one window</title>
+<meta name="description" content="SIT brings Git, files, terminals and chats with coding agents such as Claude Code and Codex into one window, for your own computer and every server you reach over SSH. Go on from your phone, a tablet or any browser.">
 <meta name="theme-color" content="#131418">
-<meta property="og:title" content="SIT — Worktree-first, remote-native Git workstation">
-<meta property="og:description" content="One Git client for the repository on your laptop and the one on your server. Worktrees, tmux terminals, SFTP, server monitoring and coding-agent dispatch in one window.">
+<meta property="og:title" content="SIT — Your code, servers and coding agents in one window">
+<meta property="og:description" content="Git, an editor, terminals and chats with coding agents, on your computer and on every server you reach over SSH. And on your phone.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/icon.png">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <!-- ?v= is the build stamp: change it on every deploy so browsers fetch fresh CSS, JS and translations. -->
-<link rel="stylesheet" href="assets/site.css?v=20261116b">
+<link rel="stylesheet" href="assets/site.css?v=20261230a">
 <script>
 /* Before first paint: language, theme and style, so nothing flashes. */
 (function () {
@@ -61,7 +61,18 @@
     <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></symbol>
     <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.500 8V3.200a1.100 1.100 0 0 1 2.200 0V7m0-.5V2.600a1.100 1.100 0 0 1 2.200 0V7m0-3.300a1.100 1.100 0 0 1 2.200 0v5.800A4.500 4.500 0 0 1 7.600 14c-1.700 0-2.600-.8-3.500-2.200L2.300 9a1.100 1.100 0 0 1 1.900-1.200L5.500 9.500"/></symbol>
     <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2.600 4 2.600 6S10 12 8 14c-2-2-2.600-4-2.600-6S6 4 8 2z"/></symbol>
-    <symbol id="i-win"viewBox="0 0 24 24"><path d="M3 5.2 10.6 4v7.4H3zM11.6 3.9 21 2.5v8.9h-9.4zM3 12.4h7.6V20L3 18.8zM11.6 12.4H21v9.1l-9.4-1.4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 16 16"><path d="M2.500 4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1H7l-3 2.500v-2.500h-.5a1 1 0 0 1-1-1zM5.500 6.200h5M5.500 8.500h3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 16 16"><path d="M2.500 5.500h10M10 3l2.500 2.500L10 8M13.500 10.500h-10M6 8l-2.500 2.500L6 13"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 16 16"><path d="M1.500 8.500h3l2-5 3 9 2-4h3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 16 16"><rect x="4.500" y="1.500" width="7" height="13" rx="1.500"/><path d="M7 12.500h2"/></symbol>
+    <symbol id="i-server" viewBox="0 0 16 16"><rect x="2" y="2.500" width="12" height="4.500" rx="1"/><rect x="2" y="9" width="12" height="4.500" rx="1"/><path d="M4.500 4.800h.01M4.500 11.300h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+    <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3.500M4 7.200 8 3.200l4 4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9 1.800 3.500 9H8l-1 5.200L12.500 7H8z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.800v2M8 12.200v2M1.800 8h2M12.200 8h2M3.600 3.600 5 5M11 11l1.400 1.400M3.600 12.400 5 11M11 5l1.400-1.400"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.500 14 13H2zM8 6.500v3M8 11.200h.01"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path d="M4 4h16a1.500 1.500 0 0 1 1.500 1.500v13A1.500 1.500 0 0 1 20 20H4a1.500 1.500 0 0 1-1.500-1.500v-13A1.500 1.500 0 0 1 4 4zm2.300 4.200L9.600 12l-3.300 3.800 1.400 1.200L12 12 7.700 7zM12 15.200V17h6v-1.800z"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.2 10.6 4v7.4H3zM11.6 3.9 21 2.5v8.9h-9.4zM3 12.4h7.6V20L3 18.8zM11.6 12.4H21v9.1l-9.4-1.4z"/></symbol>
     <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.6 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.900zM14.300 5.800c.6-.8 1-1.800.9-2.800-.9 0-2 .6-2.600 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.300z"/></symbol>
   </defs>
 </svg>
@@ -71,12 +82,13 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="SIT"><img src="assets/logo.svg" alt="" width="26" height="26">SIT</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#chat" data-i18n="nav.chat">Chat</a>
+      <a href="#phone" data-i18n="nav.phone">Phone</a>
       <a href="#git" data-i18n="nav.git">Git</a>
+      <a href="#editor" data-i18n="nav.editor">Editor</a>
       <a href="#remote" data-i18n="nav.remote">Remote</a>
       <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
-      <a href="#paste" data-i18n="nav.paste">Paste</a>
-      <a href="#workbench" data-i18n="nav.workbench">Workbench</a>
-      <a href="#themes" data-i18n="nav.themes">Themes</a>
+      <a href="#cards" data-i18n="nav.cards">Cards</a>
       <a href="#engineering" data-i18n="nav.eng">Engineering</a>
     </nav>
     <div class="tools">
@@ -107,73 +119,85 @@
 <div class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill"><i></i><span><span data-version>v0.2.0</span> · <span data-i18n="hero.pill">Windows &amp; macOS</span></span></span>
-      <h1 data-i18n="hero.title">The Git workstation built around <em>worktrees</em> and <em>remote machines</em>.</h1>
-      <p class="lede" data-i18n="hero.lede">Open a repository on your laptop or on a server over SSH, at the office, at home, on whichever computer is in front of you. It looks and works the same everywhere, and your worktrees, terminals and running agents are exactly where you left them, as if you never left.</p>
+      <span class="pill"><i></i><span><span data-version>v0.6.0</span> · <span data-i18n="hero.pill">Windows, macOS, Linux &amp; your phone</span></span></span>
+      <h1 data-i18n="hero.title">Your code, servers and coding agents in <em>one window</em>. And in <em>your pocket</em>.</h1>
+      <p class="lede" data-i18n="hero.lede">SIT puts Git, files, terminals and chats with coding agents side by side, for the folder on your laptop and the one on a server far away. Close the lid and the agents work on. Pick up your phone and everything is where you left it.</p>
       <div class="cta">
         <a class="btn primary" href="#download"><svg class="ic"><use href="#i-down"/></svg><span data-i18n="hero.cta1">Download SIT</span></a>
-        <a class="btn" href="#git"><span data-i18n="hero.cta2">See what it does</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#chat"><span data-i18n="hero.cta2">See what it does</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="hero-meta">
-        <span><svg class="ic"><use href="#i-laptop"/></svg><span data-i18n="hero.m1">Desktop app for Windows 10/11 and macOS (Apple silicon, Intel)</span></span>
-        <span><svg class="ic"><use href="#i-cloud"/></svg><span data-i18n="hero.m2">Connects to Linux, macOS and Windows machines</span></span>
+        <span><svg class="ic"><use href="#i-laptop"/></svg><span data-i18n="hero.m1">App for Windows and macOS; on Linux and phones, in the browser</span></span>
+        <span><svg class="ic"><use href="#i-server"/></svg><span data-i18n="hero.m2">Works on Linux, macOS and Windows machines over SSH</span></span>
       </div>
     </div>
 
-    <!-- The app window, drawn in HTML so it follows the page's theme and style -->
-    <div class="win rv" role="img" aria-label="SIT main window: worktrees and branches in the sidebar, the commit graph in the centre, staging and commit on the right">
-      <div class="w-tabs">
+    <!-- The app window, drawn in HTML so it follows the page's theme and style. Chat and Git switch; the other tools lead to their section -->
+    <div class="win rv" id="app" role="group" aria-label="SIT: servers, folders and chats on the left, a rail of tools, and the tool in front">
+      <div class="w-title">
         <span class="w-lights"><i></i><i></i><i></i></span>
-        <span class="w-tab"><svg class="ic"><use href="#i-board"/></svg>Workbench</span>
-        <span class="w-tab hide-s"><svg class="ic"><use href="#i-folder"/></svg>SFTP</span>
-        <span class="w-tab on"><svg class="ic"><use href="#i-cloud"/></svg>sit <span class="badge">ssh@devbox</span></span>
-        <span class="w-tab hide-s"><svg class="ic"><use href="#i-laptop"/></svg>notes</span>
+        <img src="assets/logo.svg" alt="" width="18" height="18">
+        <span class="w-crumb"><span class="hide-s"><svg class="ic"><use href="#i-server"/></svg>devbox ›</span> <b>sit</b> › main › <b id="w-tool">Chat</b></span>
         <span class="w-ctl"><i></i><i></i><i></i></span>
-      </div>
-      <div class="w-bar">
-        <span class="w-crumb">Repo <b>sit</b> › Worktree <b>sit</b></span>
-        <span class="w-acts">
-          <span class="w-act dim"><svg class="ic"><use href="#i-undo"/></svg>Undo</span>
-          <span class="w-act"><svg class="ic"><use href="#i-pull"/></svg>Pull</span>
-          <span class="w-act"><svg class="ic"><use href="#i-push"/></svg>Push</span>
-          <span class="w-act"><svg class="ic"><use href="#i-branch"/></svg>Branch</span>
-          <span class="w-act"><svg class="ic"><use href="#i-stash"/></svg>Stash</span>
-          <span class="w-act"><svg class="ic"><use href="#i-term"/></svg>Terminal</span>
-        </span>
-        <span class="w-profile"><span class="av" style="background:#2f8f7a">MX</span>Work</span>
       </div>
       <div class="w-body">
         <div class="w-side">
-          <div class="w-sec"><svg class="ic"><use href="#i-tree"/></svg>WORKTREES<span>3</span></div>
-          <div class="w-item on"><svg class="ic"><use href="#i-check"/></svg>sit<u></u></div>
-          <div class="w-item"><svg class="ic"><use href="#i-tree"/></svg>feat/agent-dock</div>
-          <div class="w-item"><svg class="ic"><use href="#i-tree"/></svg>fix/sftp-resume</div>
-          <div class="w-rule"></div>
-          <div class="w-sec"><svg class="ic"><use href="#i-laptop"/></svg>LOCAL BRANCHES<span>4</span></div>
-          <div class="w-item on"><svg class="ic"><use href="#i-check"/></svg>main<small>origin/main</small></div>
-          <div class="w-item"><svg class="ic"><use href="#i-branch"/></svg>feat/agent-dock</div>
-          <div class="w-item"><svg class="ic"><use href="#i-branch"/></svg>fix/sftp-resume</div>
-          <div class="w-item"><svg class="ic"><use href="#i-branch"/></svg>dev</div>
-          <div class="w-rule"></div>
-          <div class="w-sec"><svg class="ic"><use href="#i-cloud"/></svg>REMOTES<span>2</span></div>
-          <div class="w-item"><svg class="ic"><use href="#i-cloud"/></svg>origin</div>
-          <div class="w-rule"></div>
-          <div class="w-sec"><svg class="ic"><use href="#i-tag"/></svg>TAGS<span>12</span></div>
+          <div class="w-item act"><svg class="ic"><use href="#i-chat"/></svg>New chat</div>
+          <div class="w-item act"><svg class="ic"><use href="#i-board"/></svg>Task cards</div>
+          <div id="nav-ask">
+            <div class="w-sec need">NEEDS YOU<span>1</span></div>
+            <div class="w-item ask"><u class="dot ask"></u>Resume uploads<small>sit</small></div>
+          </div>
+          <div class="w-sec">SERVERS</div>
+          <div class="w-host"><svg class="ic"><use href="#i-laptop"/></svg>This computer</div>
+          <div class="w-item"><svg class="ic"><use href="#i-folder"/></svg>notes</div>
+          <div class="w-host"><svg class="ic"><use href="#i-server"/></svg>devbox</div>
+          <div class="w-item"><svg class="ic"><use href="#i-folder"/></svg>sit<small>4</small></div>
+          <div class="w-item in on"><u class="dot ask" id="nav-dot"></u>Resume uploads</div>
+          <div class="w-item in"><u class="dot run"></u>Paginate the export</div>
+          <div class="w-host"><svg class="ic"><use href="#i-server"/></svg>gpu-01</div>
+          <div class="w-item"><svg class="ic"><use href="#i-folder"/></svg>training</div>
         </div>
-
+        <div class="w-rail">
+          <button type="button" class="rt on" data-tool="chat" aria-pressed="true"><svg class="ic"><use href="#i-chat"/></svg>Chat</button>
+          <a class="rt" href="#editor"><svg class="ic"><use href="#i-file"/></svg>Files</a>
+          <a class="rt" href="#tools"><svg class="ic"><use href="#i-swap"/></svg>SFTP</a>
+          <a class="rt" href="#cards"><svg class="ic"><use href="#i-board"/></svg>Cards</a>
+          <button type="button" class="rt" data-tool="git" aria-pressed="false"><svg class="ic"><use href="#i-branch"/></svg>Git<b>4</b></button>
+          <a class="rt" href="#terminal"><svg class="ic"><use href="#i-term"/></svg>Terminal</a>
+          <a class="rt" href="#tools"><svg class="ic"><use href="#i-pulse"/></svg>Monitor</a>
+        </div>
+        <div class="w-chat" id="app-chat" data-step="ask">
+          <div class="c-flow">
+            <p class="c-me">Uploads start over when the connection drops. Resume them instead.</p>
+            <p class="c-step"><svg class="ic"><use href="#i-check"/></svg>Read <code>transfer.go</code><span>1 s</span></p>
+            <p class="c-step"><svg class="ic"><use href="#i-check"/></svg>Edit <code>transfer.go</code><span><b class="p">+38</b> <b class="m">−6</b></span></p>
+            <p class="c-step on-run"><i class="spin"></i>Run <code>go test ./internal/fsxfer</code></p>
+            <p class="c-step on-done"><svg class="ic"><use href="#i-check"/></svg>Run <code>go test ./internal/fsxfer</code><span>ok · 0.62 s</span></p>
+            <p class="c-say on-done">Uploads now <strong>continue from the last confirmed block</strong>, with a test that cuts the line halfway.</p>
+            <div class="c-box on-done"><p class="c-boxh">Changed 2 files <b class="p">+82</b> <b class="m">−6</b><span>Undo changes</span></p><div class="f">transfer.go <span>internal/fsxfer/</span><span class="n"><span class="p">+38</span> <span class="m">−6</span></span></div><div class="f add">transfer_test.go <span>internal/fsxfer/</span><span class="n"><span class="p">+44</span></span></div></div>
+          </div>
+          <div class="c-ask on-ask">
+            <p><svg class="ic"><use href="#i-warn"/></svg><strong>Claude wants to run a command</strong></p>
+            <code>go test ./internal/fsxfer</code>
+            <div><button type="button" class="go" data-answer="allow">Allow once</button><button type="button" data-answer="deny">Deny</button></div>
+          </div>
+          <div class="c-in"><span id="c-hint">Message Claude…</span><p><span>Ask first</span><span>Opus · high</span><em>25%</em><i><svg class="ic"><use href="#i-up"/></svg></i></p></div>
+        </div>
+        <div class="w-git" id="app-git" hidden>
         <div class="w-graph">
           <div class="g-head"><span>Branch / Tag</span><span>Graph</span><span>Message</span><span>Author</span><span>SHA</span></div>
           <div class="g-rows" id="g-rows">
             <div class="g-row wip" data-row="0" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"><span class="ref" style="--c:var(--lane-0)"><svg class="ic"><use href="#i-tree"/></svg>WIP +4</span></span><span class="g-msg">// Uncommitted changes</span><span class="g-who"></span><span class="g-sha"></span></div>
-            <div class="g-row sel" data-row="1" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"><span class="ref" style="--c:var(--lane-0)"><svg class="ic"><use href="#i-check"/></svg>main</span></span><span class="g-msg"><mark>HEAD</mark>Merge branch 'feat/agent-dock'</span><span class="g-who">Max</span><span class="g-sha">8e39eb5</span></div>
-            <div class="g-row " data-row="2" tabindex="0" style="--x:52px;--c:var(--lane-1)"><span class="g-refs"><span class="ref" style="--c:var(--lane-1)"><svg class="ic"><use href="#i-tree"/></svg>feat/agent-dock</span></span><span class="g-msg">feat(board): drag a card onto an agent to dispatch it</span><span class="g-who">Aya</span><span class="g-sha">393a51c</span></div>
+            <div class="g-row sel" data-row="1" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"><span class="ref" style="--c:var(--lane-0)"><svg class="ic"><use href="#i-check"/></svg>main</span></span><span class="g-msg"><mark>HEAD</mark>Merge branch 'feat/phone'</span><span class="g-who">Max</span><span class="g-sha">8e39eb5</span></div>
+            <div class="g-row " data-row="2" tabindex="0" style="--x:52px;--c:var(--lane-1)"><span class="g-refs"><span class="ref" style="--c:var(--lane-1)"><svg class="ic"><use href="#i-tree"/></svg>feat/phone</span></span><span class="g-msg">feat(phone): answer an agent from the lock screen</span><span class="g-who">Aya</span><span class="g-sha">393a51c</span></div>
             <div class="g-row " data-row="3" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"></span><span class="g-msg">fix(graph): a worktree click reveals its commit</span><span class="g-who">Max</span><span class="g-sha">6784194</span></div>
-            <div class="g-row " data-row="4" tabindex="0" style="--x:52px;--c:var(--lane-1)"><span class="g-refs"></span><span class="g-msg">feat(dispatch): launch agents inside tmux</span><span class="g-who">Aya</span><span class="g-sha">5802bda</span></div>
-            <div class="g-row " data-row="5" tabindex="0" style="--x:76px;--c:var(--lane-2)"><span class="g-refs"><span class="ref" style="--c:var(--lane-2)"><svg class="ic"><use href="#i-tree"/></svg>fix/sftp-resume</span></span><span class="g-msg">fix(sftp): stop the batch when one file fails</span><span class="g-who">Lin</span><span class="g-sha">10d6383</span></div>
+            <div class="g-row " data-row="4" tabindex="0" style="--x:52px;--c:var(--lane-1)"><span class="g-refs"></span><span class="g-msg">feat(chat): changes of a turn under its answer</span><span class="g-who">Aya</span><span class="g-sha">5802bda</span></div>
+            <div class="g-row " data-row="5" tabindex="0" style="--x:76px;--c:var(--lane-2)"><span class="g-refs"><span class="ref" style="--c:var(--lane-2)"><svg class="ic"><use href="#i-tree"/></svg>fix/resume</span></span><span class="g-msg">fix(sftp): stop the batch when one file fails</span><span class="g-who">Lin</span><span class="g-sha">10d6383</span></div>
             <div class="g-row " data-row="6" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"></span><span class="g-msg">refactor(watch): a repo is watched by the machine that holds it</span><span class="g-who">Max</span><span class="g-sha">6a61035</span></div>
-            <div class="g-row " data-row="7" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"><span class="ref"><svg class="ic"><use href="#i-tag"/></svg>v0.1.42</span></span><span class="g-msg">release: 0.1.42</span><span class="g-who">Max</span><span class="g-sha">0ba5108</span></div>
+            <div class="g-row " data-row="7" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"><span class="ref"><svg class="ic"><use href="#i-tag"/></svg>v0.6.0</span></span><span class="g-msg">release: 0.6.0</span><span class="g-who">Max</span><span class="g-sha">0ba5108</span></div>
             <div class="g-row " data-row="8" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"></span><span class="g-msg">feat(monitor): Windows records history too</span><span class="g-who">Lin</span><span class="g-sha">85f9de6</span></div>
-            <div class="g-row " data-row="9" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"></span><span class="g-msg">feat(daemon): no daemon has an idle timeout</span><span class="g-who">Max</span><span class="g-sha">e095f58</span></div>
+            <div class="g-row " data-row="9" tabindex="0" style="--x:28px;--c:var(--lane-0)"><span class="g-refs"></span><span class="g-msg">perf(term): hidden terminals give their memory back</span><span class="g-who">Max</span><span class="g-sha">e095f58</span></div>
             <svg class="g-svg" viewBox="0 0 100 300" aria-hidden="true">
               <g class="ref-lines">
                 <path stroke="var(--lane-0)" d="M0 15H18M0 45H22"/><path stroke="var(--lane-1)" d="M0 75H42"/><path stroke="var(--lane-2)" d="M0 165H66"/><path stroke="var(--text-4)" d="M0 225H18"/>
@@ -211,12 +235,12 @@
               <div class="f del">legacy.css <span>src/</span></div>
             </div>
             <div class="w-commit">
-              <div class="w-input">Commit message…</div>
+              <div class="w-input">Commit summary</div>
               <div class="w-go"><svg class="ic"><use href="#i-check"/></svg>Commit staged (2)</div>
             </div>
           </div>
           <div class="d-view" id="d-commit">
-            <h4><i></i><span id="d-msg">Merge branch 'feat/agent-dock'</span></h4>
+            <h4><i></i><span id="d-msg">Merge branch 'feat/phone'</span></h4>
             <div class="d-meta"><span class="av" id="d-av" style="background:#2f8f7a">MX</span><span id="d-who">Max</span><code id="d-sha">8e39eb5</code></div>
             <div class="box">
               <div class="box-h">Changed files <em id="d-n">3</em><span class="d-stat"><span class="p" id="d-add">+86</span> <span class="m" id="d-del">−12</span></span></div>
@@ -224,36 +248,114 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="w-status">
-        <span>Worktree: sit</span><span>Branch: main</span>
-        <span class="sp meter" style="--c:var(--amber);--v:23%">CPU <i></i> 23%</span>
-        <span class="meter hide-s" style="--c:var(--accent);--v:41%">MEM <i></i> 41%</span>
-        <span data-version>v0.2.0</span>
+        </div>
       </div>
     </div>
-    <p class="hint rv"><svg class="ic"><use href="#i-hand"/></svg><span data-i18n="hero.hint">This one is live: click a commit.</span></p>
+    <p class="hint rv"><svg class="ic"><use href="#i-hand"/></svg><span data-i18n="hero.hint">This window works: answer Claude, then open Git and click a commit.</span></p>
 
     <!-- ── Three ideas ───────────────────────────────────────────── -->
     <div class="pillars rv">
       <div class="pillar glow" style="--c:var(--accent)">
-        <span class="num">01</span>
-        <h3><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="p1.t">Worktree first</span></h3>
-        <p data-i18n="p1.d">Worktrees sit at the top of the sidebar, not three menus deep. Create one, switch with a double-click, and see every worktree's HEAD marked on the graph. No more stash, switch, unstash.</p>
+        <h3><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="p1.t">Agents you can steer</span></h3>
+        <p data-i18n="p1.d">Chat with Claude Code, Codex and others in any folder. See each step, answer its questions, read the diff under the answer, and take a turn back if it went wrong.</p>
       </div>
       <div class="pillar glow" style="--c:var(--lane-0)">
-        <span class="num">02</span>
-        <h3><svg class="ic"><use href="#i-cloud"/></svg><span data-i18n="p2.t">Remote native</span></h3>
-        <p data-i18n="p2.d">Open a repository where it lives. SIT connects over SSH, places a small agent in <code>~/.sit</code> without root, and runs git on that machine. Nothing to clone, nothing to keep in sync.</p>
+        <h3><svg class="ic"><use href="#i-server"/></svg><span data-i18n="p2.t">Every machine alike</span></h3>
+        <p data-i18n="p2.d">Open a folder where it lives. SIT connects over SSH, puts a small helper in <code>~/.sit</code> without root, and runs Git, terminals and agents there. Nothing to clone, nothing to sync.</p>
       </div>
       <div class="pillar glow" style="--c:var(--green)">
-        <span class="num">03</span>
-        <h3><svg class="ic"><use href="#i-bytes"/></svg><span data-i18n="p3.t">Byte-level fidelity</span></h3>
-        <p data-i18n="p3.d">Paths are bytes, not strings. SIT reads git only through its stable machine formats, so non-UTF-8 names, spaces and renames arrive exactly as git stores them.</p>
+        <h3><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="p3.t">On any screen</span></h3>
+        <p data-i18n="p3.d">Scan a code and the whole of SIT is on your phone, with a layout made for your thumb. A tablet or any browser works too, and each goes on where the other stopped.</p>
       </div>
     </div>
   </div>
 </div>
+
+<!-- ── Chat ─────────────────────────────────────────────────────── -->
+<section id="chat">
+  <div class="wrap split">
+    <div class="copy rv">
+      <span class="eyebrow" data-i18n="chat.eye">Chat with agents</span>
+      <h2 data-i18n="chat.t">Let the agent work. Stay in charge.</h2>
+      <p data-i18n="chat.d">SIT runs the coding agent you already have, signed in with your own account, and gives it a window worth working in. The code, the changes and a terminal for the same folder are one click away.</p>
+      <ul class="ticks">
+        <li data-i18n="chat.l1"><strong>Answer in place.</strong> Commands, edits, plans and questions come up in the chat. Allow once, always allow, or say what to do instead.</li>
+        <li data-i18n="chat.l2"><strong>Review as you go.</strong> The changes of each turn stand under its answer. Comment on a line and it goes back with your next message, or undo the whole turn after a preview.</li>
+        <li data-i18n="chat.l3"><strong>Show what you mean.</strong> Attach screenshots and files, type <code>@</code> for a file, or select code, a diff or terminal output and quote it.</li>
+        <li data-i18n="chat.l4"><strong>Choose per chat.</strong> Model, thinking effort and permission mode, with the context and your account's limits in view.</li>
+        <li data-i18n="chat.l5"><strong>Nothing stops when you leave.</strong> Chats go on after you close SIT. Sessions you started in a terminal can be continued here.</li>
+      </ul>
+    </div>
+    <div class="mock rv">
+      <div class="win" role="img" aria-label="The changes of a turn, with a comment on one line that goes along with the next message">
+        <div class="w-head"><u class="dot ok"></u><b>Paginate the export</b><span class="r">feat/export</span></div>
+        <div class="turn">
+          <p class="c-step"><svg class="ic"><use href="#i-check"/></svg>6 steps<span>1 min 12 s</span></p>
+          <p class="c-say">The export now streams <strong>500 rows a page</strong>.</p>
+          <div class="c-box">
+            <p class="c-boxh">Changed 3 files <b class="p">+64</b> <b class="m">−18</b><span>Undo changes</span></p>
+            <div class="f">export.ts <span>src/api/</span><span class="n"><span class="p">+41</span> <span class="m">−17</span></span></div>
+            <div class="code">
+              <div class="ln"><i>27</i><i>27</i><b></b><span><span class="k">export async function</span>* <span class="fn">rows</span>(q) {</span></div>
+              <div class="ln d"><i>28</i><i></i><b>−</b><span>  <span class="k">yield</span>* <span class="k">await</span> db.<span class="fn">all</span>(q);</span></div>
+              <div class="ln a pick"><i></i><i>28</i><b>+</b><span>  <span class="k">for</span> (<span class="k">let</span> at = 0; ; at += 500) {</span></div>
+              <div class="note">Use a cursor. Offsets skip rows when data changes.</div>
+              <div class="ln a"><i></i><i>29</i><b>+</b><span>    <span class="k">const</span> page = <span class="k">await</span> db.<span class="fn">page</span>(q, at);</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="c-in"><span class="chips"><b>export.ts:28 · Use a cursor…</b></span><span>and add a test for it</span><p><span>Accept edits</span><span>Default model</span><i><svg class="ic"><use href="#i-up"/></svg></i></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="agents rv" aria-label="Supported coding agents">
+      <span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Google Antigravity</span><span class="chip">Gemini CLI</span><span class="chip">OpenCode</span><span class="chip">GitHub Copilot CLI</span><span class="chip">Cursor CLI</span><span class="chip">Qwen Code</span><span class="chip more" data-i18n="chat.any">+ your own: anything that works like Claude Code or speaks ACP</span>
+    </div>
+    <p class="fact-note rv" data-i18n="chat.note">SIT never sees or passes on your agent's credentials. On Windows, chats run in WSL or on a server.</p>
+  </div>
+</section>
+
+<!-- ── Phone ────────────────────────────────────────────────────── -->
+<section id="phone">
+  <div class="wrap split flip">
+    <div class="copy rv">
+      <span class="eyebrow" data-i18n="ph.eye">Phone, tablet, browser</span>
+      <h2 data-i18n="ph.t">Your desk is wherever your phone is.</h2>
+      <p data-i18n="ph.d">An agent has a question while you're out for coffee. Answer it, read the diff, commit and push, all from the phone. It isn't a remote picture of your screen but SIT itself, laid out for one hand.</p>
+      <ul class="ticks">
+        <li data-i18n="ph.l1"><strong>Scan and go.</strong> Allow phone access, point the camera at the code, done. There is no app to install and no account to create.</li>
+        <li data-i18n="ph.l2"><strong>What waits for you comes first.</strong> Chats from all your servers in one list, with the question and the buttons right there.</li>
+        <li data-i18n="ph.l3"><strong>A terminal made for touch.</strong> It scrolls with your finger, even in Claude Code and vim. Write whole lines with your usual keyboard, and use a row of keys for the rest.</li>
+        <li data-i18n="ph.l4"><strong>Told on the lock screen.</strong> A notification when an agent asks or is done. On Android you can answer without opening SIT.</li>
+        <li data-i18n="ph.l5"><strong>Your devices only.</strong> Each is paired with a one-time code and can be removed at any time. SIT runs on your machine, with no cloud in between.</li>
+      </ul>
+      <p class="fact-note" data-i18n="ph.note">Works on your own network out of the box. From outside, use your VPN, gateway or domain; notifications need HTTPS.</p>
+    </div>
+    <div class="mock rv phone-mock" style="--glow:var(--lane-1)">
+      <div class="phone" id="ph" role="group" aria-label="SIT on a phone: a chat that needs an answer, chats at work, and a dock at the bottom">
+        <div class="ph-top"><img src="assets/logo.svg" alt="" width="18" height="18"><b>SIT</b><span class="on"><i></i>3 online</span></div>
+        <div class="ph-list">
+          <h5 class="need" id="ph-need">Needs you <span>1</span></h5>
+          <div class="ph-card ask" id="ph-ask">
+            <p><u class="dot ask"></u><b>Fix the login page</b><small>10:57</small></p><p class="sub">web · devbox</p>
+            <p class="want">Claude wants to run a command</p>
+            <code>npm test -- --run login</code>
+            <div><button type="button" data-ph="deny">Deny</button><button type="button" class="go" data-ph="allow">Allow once</button></div>
+          </div>
+          <h5>Working</h5>
+          <div id="ph-work">
+            <div class="ph-card"><p><u class="dot run"></u><b>Paginate the export</b><small>10:58</small></p><p class="sub">sit · devbox</p></div>
+          </div>
+          <h5>Earlier</h5>
+          <div class="ph-card"><p><u class="dot"></u><b>Upgrade dependencies</b><small>09:12</small></p><p class="sub">notes · This computer</p></div>
+        </div>
+        <div class="ph-dock"><span class="on"><svg class="ic"><use href="#i-bolt"/></svg>Recent</span><span><svg class="ic"><use href="#i-folder"/></svg>Folders</span><i><svg class="ic"><use href="#i-plus"/></svg></i><span><svg class="ic"><use href="#i-board"/></svg>Cards</span><span><svg class="ic"><use href="#i-gear"/></svg>Settings</span></div>
+      </div>
+      <p class="hint"><svg class="ic"><use href="#i-hand"/></svg><span data-i18n="ph.hint">Try it: answer Claude from here.</span></p>
+    </div>
+  </div>
+</section>
 
 <!-- ── Git ──────────────────────────────────────────────────────── -->
 <section id="git">
@@ -267,7 +369,7 @@
         <li data-i18n="git.l2"><strong>Stage precisely.</strong> By file, by hunk or by selected lines, in inline or side-by-side diffs with syntax highlighting.</li>
         <li data-i18n="git.l3"><strong>Resolve conflicts in place.</strong> A three-way merge editor with an editable result, for merge, rebase, cherry-pick and revert.</li>
         <li data-i18n="git.l4"><strong>Ask where a line came from.</strong> File history that follows renames, blame, and the history of just the lines you selected.</li>
-        <li data-i18n="git.l5"><strong>Stay in the window.</strong> A file tree, a built-in editor, bookmarks on lines and commits, and several Git identities with avatars.</li>
+        <li data-i18n="git.l5"><strong>Worktrees without the ceremony.</strong> Create, switch and remove them from the title bar, each with its own terminals and chats. When one is done, its branch can go along.</li>
       </ul>
     </div>
     <div class="mock rv">
@@ -293,12 +395,48 @@
   </div>
 </section>
 
-<!-- ── Remote ───────────────────────────────────────────────────── -->
-<section id="remote">
+<!-- ── Editor ───────────────────────────────────────────────────── -->
+<section id="editor">
   <div class="wrap split flip">
     <div class="copy rv">
+      <span class="eyebrow" data-i18n="ed.eye">Files and editor</span>
+      <h2 data-i18n="ed.t">An editor that knows your code, also over SSH.</h2>
+      <p data-i18n="ed.d">Open a file and type. Completion, errors and navigation come from a language server on the machine that holds the code, so a project on a server feels like one on your disk.</p>
+      <ul class="ticks">
+        <li data-i18n="ed.l1"><strong>Language servers in one click.</strong> Go, TypeScript, Python, Rust, C/C++, Shell, YAML, JSON, CSS and HTML. When one is missing, SIT offers to install it.</li>
+        <li data-i18n="ed.l2"><strong>Navigation from IntelliJ IDEA.</strong> Go to declaration, find usages, quick definition, file structure and double Shift to search everywhere.</li>
+        <li data-i18n="ed.l3"><strong>Find and replace everywhere.</strong> In a file, a folder or the whole worktree, with regular expressions and a preview of each line.</li>
+        <li data-i18n="ed.l4"><strong>Saved as you go.</strong> Edits save themselves, and a file an agent changes updates in front of you, with your cursor and undo kept.</li>
+        <li data-i18n="ed.l5"><strong>See the result.</strong> Images and HTML pages open as what they are, on servers too. Drag files to and from your desktop.</li>
+      </ul>
+    </div>
+    <div class="mock rv" style="--glow:var(--lane-3)">
+      <div class="win" role="img" aria-label="The editor with completion from a language server, a changed line marked in the margin and one warning">
+        <div class="t-tabs"><span class="t-tab on"><i style="--c:var(--lane-0)"></i>transfer.go</span><span class="t-tab"><i style="--c:var(--lane-3)"></i>export.ts</span><span class="t-hint ed-lsp"><u class="dot ok"></u>gopls</span></div>
+        <div class="code ed">
+          <div class="el"><i>58</i><span><span class="cm">// Resume goes on after the last confirmed block.</span></span></div>
+          <div class="el"><i>59</i><span><span class="k">func</span> (t *Transfer) <span class="fn">Resume</span>(ctx context.Context) <span class="k">error</span> {</span></div>
+          <div class="el ch"><i>60</i><span>	at, err := t.store.<span class="fn">Confirmed</span>(t.ID)</span></div>
+          <div class="el ch"><i>61</i><span>	<span class="k">if</span> err != <span class="k">nil</span> { <span class="k">return</span> err }</span></div>
+          <div class="el ch cur"><i>62</i><span>	t.src.<span class="caret"></span></span></div>
+          <div class="el"><i>63</i><span>	<span class="k">return</span> t.<span class="fn">run</span>(ctx, at)</span></div>
+          <div class="el"><i>64</i><span>}</span></div>
+          <div class="el"><i>65</i><span></span></div>
+          <div class="el"><i>66</i><span><span class="k">func</span> (t *Transfer) <span class="fn">run</span>(ctx context.Context, at <span class="k">int64</span>) <span class="k">error</span> {</span></div>
+          <div class="el"><i>67</i><span>	buf := <span class="fn">make</span>([]<span class="k">byte</span>, <span class="s">blockSize</span>)</span></div>
+          <div class="pop"><p class="on"><b>Seek</b><span>(offset int64, whence int) (int64, error)</span></p><p><b>Read</b><span>(p []byte) (n int, err error)</span></p><p><b>ReadAt</b><span>(p []byte, off int64) (n int, err error)</span></p><p><b>Close</b><span>() error</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Remote ───────────────────────────────────────────────────── -->
+<section id="remote">
+  <div class="wrap split">
+    <div class="copy rv">
       <span class="eyebrow" data-i18n="rem.eye">Remote over SSH</span>
-      <h2 data-i18n="rem.t">Another desk, another computer. The same workspace.</h2>
+      <h2 data-i18n="rem.t">Another desk, another device. The same workspace.</h2>
       <p data-i18n="rem.d">Your repository, its terminals and its agents live on the server, not on the computer you happen to be using. Open it from the office, from home or from a laptop on the road: same graph, same worktrees, same sessions, exactly as you left them.</p>
       <ul class="ticks">
         <li data-i18n="rem.l1"><strong>Nothing is lost when you leave.</strong> Close the lid mid-task. Commands keep running, agents keep working, and the next computer you open picks up every tab, every terminal and every line of output.</li>
@@ -308,12 +446,13 @@
       </ul>
     </div>
     <div class="mock rv" style="--glow:var(--lane-0)">
-      <div class="win" role="img" aria-label="SIT on an office PC and a home Mac, both connected over SSH to the same server and the same session">
+      <div class="win" role="img" aria-label="SIT on an office PC, a home Mac and a phone, all in the same session on one server">
         <div class="w-head"><svg class="ic"><use href="#i-cloud"/></svg>devbox <span class="badge">ssh</span><span class="r">/srv/app</span></div>
         <div class="hosts">
           <div class="devices">
             <div class="host dev"><h5><svg class="ic"><use href="#i-laptop"/></svg>Office</h5><p><span>Windows</span><span>SIT</span></p></div>
             <div class="host dev"><h5><svg class="ic"><use href="#i-laptop"/></svg>Home</h5><p><span>macOS</span><span>SIT</span></p></div>
+            <div class="host dev"><h5><svg class="ic"><use href="#i-phone"/></svg>Phone</h5><p><span>browser</span></p></div>
           </div>
           <div class="wire"></div>
           <div class="host"><h5><svg class="ic"><use href="#i-cloud"/></svg>devbox</h5><p><span>sit-agent</span><span>git</span><span>tmux</span></p></div>
@@ -323,7 +462,7 @@
 <span class="ll" style="--i:2"><span class="ok">✓</span> sit-agent             <b>~/.sit/bin · sha256 ok</b></span>
 <span class="ll" style="--i:3"><span class="ok">✓</span> tmux 3.8              <b>~/.sit/libexec</b></span>
 <span class="ll" style="--i:4"><span class="ok">✓</span> /srv/app              <b>3 worktrees · watching</b></span>
-<span class="ll" style="--i:5"><span class="ok">✓</span> session restored      <b>5 terminals · 2 agents</b></span></div>
+<span class="ll" style="--i:5"><span class="ok">✓</span> session restored      <b>5 terminals · 2 chats</b></span></div>
       </div>
     </div>
   </div>
@@ -331,7 +470,7 @@
 
 <!-- ── Terminal ─────────────────────────────────────────────────── -->
 <section id="terminal">
-  <div class="wrap split">
+  <div class="wrap split flip">
     <div class="copy rv">
       <span class="eyebrow" data-i18n="term.eye">Terminal</span>
       <h2 data-i18n="term.t">Terminals that are still there tomorrow.</h2>
@@ -350,27 +489,26 @@
           <span class="t-tab"><i style="--c:var(--text-4)"></i>logs</span>
         </div>
         <div class="panes">
-<div class="term" data-type="fast"><span class="p">devbox</span> <span class="b">~/app</span> <span class="d">(feat/agent-dock)</span>
+<div class="term" data-type="fast"><span class="p">devbox</span> <span class="b">~/app</span> <span class="d">(feat/phone)</span>
 $ bash scripts/test_go.sh
 <span class="d">ok   internal/gitcli    1.92s
 ok   internal/board     0.81s
 ok   internal/terminal  3.40s</span>
 <span class="p">PASS</span>
 
-<span class="p">devbox</span> <span class="b">~/app</span> <span class="d">(feat/agent-dock)</span>
+<span class="p">devbox</span> <span class="b">~/app</span> <span class="d">(feat/phone)</span>
 $ git status -sb
-<span class="d">## feat/agent-dock...origin/feat/agent-dock</span>
+<span class="d">## feat/phone...origin/feat/phone</span>
  <span class="y">M</span> internal/board/store.go
 $ <span class="caret"></span></div>
-<div class="term" data-type="slow"><span class="d">╭─ agent · fix/sftp-resume ─╮</span>
+<div class="term" data-type="slow"><span class="d">╭─ agent · fix/resume ─╮</span>
 <span class="b">●</span> Read fsxfer/transfer.go
 <span class="b">●</span> Edit fsxfer/transfer.go
-  <span class="d">└ Updated 14 lines</span>
+  <span class="d">└ Updated 38 lines</span>
 <span class="b">●</span> Run go test ./internal/fsxfer
   <span class="d">└</span> <span class="p">ok</span> <span class="d">0.62s</span>
-<span class="y">●</span> report_progress
-  <span class="d">└ "Batch stops on first failure;
-     adding a regression test"</span>
+<span class="b">●</span> Uploads now go on from the
+  last confirmed block.
 
 <span class="d">session restored · 2 h 14 m</span></div>
         </div>
@@ -381,7 +519,7 @@ $ <span class="caret"></span></div>
 
 <!-- ── Paste ────────────────────────────────────────────────────── -->
 <section id="paste">
-  <div class="wrap split flip">
+  <div class="wrap split">
     <div class="copy rv">
       <span class="eyebrow" data-i18n="paste.eye">Paste anything</span>
       <h2 data-i18n="paste.t">Show your agent what you mean. Just paste.</h2>
@@ -417,76 +555,48 @@ $ <span class="caret"></span></div>
   </div>
 </section>
 
-<!-- ── Workbench ────────────────────────────────────────────────── -->
-<section id="workbench">
+<!-- ── Task cards ───────────────────────────────────────────────── -->
+<section id="cards">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow" data-i18n="wb.eye">Workbench</span>
-      <h2 data-i18n="wb.t">From a note to a branch ready for review.</h2>
-      <p data-i18n="wb.d">Write down what needs doing, drag the card onto a coding agent, and SIT does the plumbing: a worktree, a branch, a terminal, the prompt. You come back when it asks a question or hands in the work.</p>
+      <span class="eyebrow" data-i18n="cd.eye">Task cards</span>
+      <h2 data-i18n="cd.t">Write it down now. Hand it over when it's ready.</h2>
+      <p data-i18n="cd.d">Ideas arrive while you're busy with something else. Keep them as cards, add to them from any device, and when one is ripe, start a chat with it: the agent gets the text, the screenshots and the right folder.</p>
     </div>
     <div class="mock rv" style="--glow:var(--violet)">
-      <div class="win" role="img" aria-label="The workbench: an agent dock on the left and a task board with Ready, In progress, Review and Done lists">
-        <div class="w-tabs">
-        <span class="w-lights"><i></i><i></i><i></i></span>
-          <span class="w-tab on"><svg class="ic"><use href="#i-board"/></svg>Workbench</span>
-          <span class="w-tab hide-s"><svg class="ic"><use href="#i-folder"/></svg>SFTP</span>
-          <span class="w-tab"><svg class="ic"><use href="#i-cloud"/></svg>sit <span class="badge">ssh@devbox</span></span>
-          <span class="w-ctl"><i></i><i></i><i></i></span>
-        </div>
-        <div class="wb" id="wb">
-          <div class="dock">
-            <div class="dock-h"><i></i>This computer<small>default</small></div>
-            <div class="agent" data-agent="Claude Code" data-n="1" data-cap="2"><span class="lg" style="--c:#e58a3a">✳</span>Claude Code<small>1/2</small></div>
-            <div class="run">Graph columns drift<span>Working · sit</span></div>
-            <div class="agent" data-agent="Codex" data-n="0" data-cap="1"><span class="lg" style="--c:#6cc996">◆</span>Codex<small>0/1</small></div>
-            <div class="dock-h" style="margin-top:8px"><i></i>devbox</div>
-            <div class="agent" data-agent="Claude Code" data-n="2" data-cap="2"><span class="lg" style="--c:#e58a3a">✳</span>Claude Code<small>2/2</small></div>
-            <div class="run">SFTP batch keeps going<span>Needs you · app</span></div>
-            <div class="agent" data-agent="Gemini" data-n="0" data-cap="1"><span class="lg" style="--c:#7aa2f7">✦</span>Gemini<small>0/1</small></div>
-          </div>
-          <div class="cols">
+      <div class="win" role="group" aria-label="A board of task cards with Ideas, Ready, In progress and Review lists">
+        <div class="w-head"><svg class="ic"><use href="#i-board"/></svg><b>Task cards</b><span class="r">devbox · sit</span></div>
+        <div class="cols" id="wb">
+            <div>
+              <div class="col-h" style="--c:var(--violet)"><i></i>Ideas<span>2</span></div>
+              <div class="card"><b>Dark mode for the invoice PDF</b><p><span class="tag" style=--c:var(--lane-2)>design</span></p></div>
+              <div class="card"><b>Search across all servers</b></div>
+            </div>
             <div id="col-ready">
               <div class="col-h" style="--c:var(--lane-3)"><i></i>Ready<span>3</span></div>
-              <div class="card" tabindex="0"><b>Remember sidebar width per repository</b><p><span class="tag" style="--c:var(--accent)">ui</span><span class="tag">repo:sit</span></p></div>
-              <div class="card" tabindex="0"><b>Trend view: export a time range as CSV</b><p><span class="tag" style="--c:var(--green)">monitor</span></p></div>
-              <div class="card" tabindex="0"><b>Blame: jump to the parent commit</b><p><span class="tag" style="--c:var(--lane-2)">git</span></p></div>
+              <div class="card" tabindex=0><b>Remember the sidebar width per folder</b><p><span class="tag" style=--c:var(--accent)>ui</span><span class="tag">repo:sit</span></p></div>
+              <div class="card" tabindex=0><b>Export a time range as CSV</b><p><span class="tag" style=--c:var(--green)>monitor</span></p><div class="shots"><i></i><i></i></div></div>
+              <div class="card" tabindex=0><b>Blame: jump to the parent commit</b><p><span class="tag" style=--c:var(--lane-2)>git</span></p></div>
             </div>
             <div id="col-doing">
-              <div class="col-h" style="--c:var(--accent)"><i></i>In progress<span>2</span></div>
-              <div class="card"><b>Graph columns drift from their headers</b><p><span class="tag" style="--c:var(--lane-3)">bug</span><span class="tag">repo:sit</span></p><div class="strip"><span class="p">+42</span><span class="m">−7</span><span>3 files</span></div></div>
-              <div class="card need"><b>SFTP batch keeps going after a failure</b><div class="q">Stop the whole batch, or only this folder?</div></div>
-            </div>
-            <div id="col-review">
-              <div class="col-h" style="--c:var(--green)"><i></i>Review<span>1</span></div>
-              <div class="card"><b>Worktree click scrolls to its commit</b><p><span class="tag" style="--c:var(--lane-2)">git</span></p><div class="strip"><span class="p">+118</span><span class="m">−23</span><span>tests ok</span></div></div>
+              <div class="col-h" style="--c:var(--accent)"><i></i>In progress<span>1</span></div>
+              <div class="card"><b>Resume uploads after a dropped connection</b><p><span class="tag" style=--c:var(--lane-0)>sftp</span></p><div class="talk ask"><u class="dot ask"></u><span>Resume uploads</span><em>needs you</em></div></div>
             </div>
             <div>
-              <div class="col-h" style="--c:var(--text-4)"><i></i>Done<span>14</span></div>
-              <div class="card"><b>Monitor follows the active repository</b></div>
-              <div class="card"><b>Error messages name the Git action</b></div>
+              <div class="col-h" style="--c:var(--green)"><i></i>Review<span>1</span></div>
+              <div class="card"><b>Stream the export page by page</b><p><span class="tag" style=--c:var(--lane-1)>api</span></p><div class="talk"><u class="dot ok"></u><span>Paginate the export</span><em>done</em></div></div>
             </div>
-          </div>
         </div>
         <div class="toast" id="wb-toast" hidden></div>
       </div>
-      <p class="hint"><svg class="ic"><use href="#i-hand"/></svg><span data-i18n="wb.hint">Try it: drag a Ready card onto an agent, or just click the card.</span></p>
+      <p class="hint"><svg class="ic"><use href="#i-hand"/></svg><span data-i18n="cd.hint">Try it: click a Ready card to start a chat with it.</span></p>
     </div>
-    <div class="split rv" style="margin-top:56px;align-items:start">
-      <ul class="ticks">
-        <li data-i18n="wb.l1"><strong>A board that is yours.</strong> Your own lists, labels and saved filters. Cards are Markdown files on this computer or on a server, so they follow you between devices.</li>
-        <li data-i18n="wb.l2"><strong>Several notes, one task.</strong> Drop cards onto each other to merge them, then turn the result into a prompt.</li>
-        <li data-i18n="wb.l3"><strong>Drag to dispatch.</strong> SIT creates the worktree and branch on the machine that holds the repository and starts the agent in tmux with the prompt.</li>
-      </ul>
-      <ul class="ticks">
-        <li data-i18n="wb.l4"><strong>Agents report back.</strong> Through MCP they post progress, ask questions and submit for review. A “Needs you” mark shows on the board, the sidebar and in notifications.</li>
-        <li data-i18n="wb.l5"><strong>It keeps going without the window.</strong> The agent daemon runs after SIT quits, and autopilot can dispatch from your Ready list overnight.</li>
-        <li data-i18n="wb.l6"><strong>Your agents, your accounts.</strong> SIT only starts the command you configured. It never sees or proxies a coding agent's credentials.</li>
-      </ul>
-    </div>
-    <div class="agents rv" aria-label="Supported coding agents">
-      <span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Gemini</span><span class="chip">Qwen</span><span class="chip">opencode</span><span class="chip">Cursor</span><span class="chip">Windsurf</span><span class="chip">Kiro</span><span class="chip">Amazon Q</span><span class="chip">Cline</span><span class="chip">Roo</span><span class="chip">VS Code</span><span class="chip" data-i18n="wb.any">+ any MCP agent</span>
-    </div>
+    <ul class="ticks two rv">
+      <li data-i18n="cd.l1"><strong>A board that is yours.</strong> Your own lists, labels and filters. See every card, or only those of a server or a folder.</li>
+      <li data-i18n="cd.l2"><strong>More than text.</strong> Paste screenshots and files into a card, and the agent that reads the card can read them too.</li>
+      <li data-i18n="cd.l3"><strong>Several notes, one task.</strong> Drop one card on another to merge them, with the mouse or with a finger.</li>
+      <li data-i18n="cd.l4"><strong>Plain files, close to the code.</strong> Cards are Markdown files on your computer or on a server, the same from every device you use.</li>
+    </ul>
   </div>
 </section>
 
@@ -591,11 +701,11 @@ $ <span class="caret"></span></div>
     </div>
     <p class="fact-note rv" data-i18n="eng.note">Design baselines measured on git 2.53 with a 200,000-commit repository and an 811 MB worktree. Your numbers depend on your hardware.</p>
     <div class="principles rv">
-      <div><h3 data-i18n="eng.p1t">Only git's stable formats</h3><p data-i18n="eng.p1d">Status, refs, worktrees and objects are read with <code>--porcelain=v2 -z</code> and friends. No parsing of human-readable output, no reading inside <code>.git</code>.</p></div>
+      <div><h3 data-i18n="eng.p1t">Only git's stable formats</h3><p data-i18n="eng.p1d">Status, refs, worktrees and objects are read with <code>--porcelain=v2 -z</code> and friends. Paths stay bytes, so odd file names arrive exactly as git stores them.</p></div>
       <div><h3 data-i18n="eng.p2t">No shell in the path</h3><p data-i18n="eng.p2d">Every git call is an argument list, never a command string, so a file or branch name cannot become a command.</p></div>
       <div><h3 data-i18n="eng.p3t">Stale views don't write</h3><p data-i18n="eng.p3d">Each write carries the version of the view it was made from. If the repository moved on in the meantime, SIT refuses and refreshes instead of acting on old state.</p></div>
-      <div><h3 data-i18n="eng.p4t">One engine, two transports</h3><p data-i18n="eng.p4d">The same agent serves the repository on this computer and the one behind SSH, so local and remote cannot drift apart.</p></div>
-      <div><h3 data-i18n="eng.p5t">Native, not a bundled browser</h3><p data-i18n="eng.p5d">Written in Go with Wails, using the system WebView. The agent is a single static binary for Linux, macOS and Windows.</p></div>
+      <div><h3 data-i18n="eng.p4t">One engine, two transports</h3><p data-i18n="eng.p4d">The same helper program serves the repository on this computer and the one behind SSH, so local and remote cannot drift apart.</p></div>
+      <div><h3 data-i18n="eng.p5t">Native, not a bundled browser</h3><p data-i18n="eng.p5d">Written in Go with Wails, using the system WebView, so the installer stays under 20 MB. What runs on servers is one static binary.</p></div>
       <div><h3 data-i18n="eng.p6t">Traceable when it fails</h3><p data-i18n="eng.p6d">Every operation carries a trace ID from the click to the git process, and errors show it. Logs redact secrets.</p></div>
     </div>
   </div>
@@ -606,16 +716,16 @@ $ <span class="caret"></span></div>
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-i18n="dl.eye">Download</span>
-      <h2><span data-i18n="dl.t">Get SIT</span> <span class="ver" data-version>v0.2.0</span></h2>
-      <p data-i18n="dl.d">Install the desktop app; the server side installs itself the first time you connect. You need Git on every machine that holds a repository.</p>
+      <h2><span data-i18n="dl.t">Get SIT</span> <span class="ver" data-version>v0.6.0</span></h2>
+      <p data-i18n="dl.d">Install SIT on one computer. Servers are set up the first time you connect, and phones only need the browser. You need Git wherever a repository lives.</p>
     </div>
     <div class="dl">
       <div class="dl-card glow rv">
         <h3><svg class="ic"><use href="#i-win"/></svg>Windows</h3>
         <p data-i18n="dl.win">Windows 10 and 11, x64. The installer is per-user and needs no administrator rights.</p>
         <div class="dl-btns">
-          <a class="btn primary" href="https://github.com/3ks/sit_website/releases/latest" data-asset="windows-amd64-setup.exe"><span data-i18n="dl.w1">Installer</span><small>setup.exe</small></a>
-          <a class="btn" href="https://github.com/3ks/sit_website/releases/latest" data-asset="windows-amd64-portable.zip"><span data-i18n="dl.w2">Portable</span><small>.zip</small></a>
+          <a class="btn primary" href="https://github.com/3ks/sit/releases/latest" data-asset="windows-amd64-setup.exe"><span data-i18n="dl.w1">Installer</span><small>setup.exe</small></a>
+          <a class="btn" href="https://github.com/3ks/sit/releases/latest" data-asset="windows-amd64-portable.zip"><span data-i18n="dl.w2">Portable</span><small>.zip</small></a>
         </div>
         <details>
           <summary data-i18n="dl.wq">Windows says it protected your PC?</summary>
@@ -626,8 +736,8 @@ $ <span class="caret"></span></div>
         <h3><svg class="ic"><use href="#i-apple"/></svg>macOS</h3>
         <p data-i18n="dl.mac">Separate builds for Apple silicon and Intel. Open the dmg and drag SIT to Applications.</p>
         <div class="dl-btns">
-          <a class="btn primary" href="https://github.com/3ks/sit_website/releases/latest" data-asset="darwin-arm64.dmg"><span>Apple silicon</span><small>arm64 .dmg</small></a>
-          <a class="btn" href="https://github.com/3ks/sit_website/releases/latest" data-asset="darwin-amd64.dmg"><span>Intel</span><small>x64 .dmg</small></a>
+          <a class="btn primary" href="https://github.com/3ks/sit/releases/latest" data-asset="darwin-arm64.dmg"><span>Apple silicon</span><small>arm64 .dmg</small></a>
+          <a class="btn" href="https://github.com/3ks/sit/releases/latest" data-asset="darwin-amd64.dmg"><span>Intel</span><small>x64 .dmg</small></a>
         </div>
         <details>
           <summary data-i18n="dl.mq">macOS won't open it the first time?</summary>
@@ -639,9 +749,22 @@ $ <span class="caret"></span></div>
           <pre>xattr -dr com.apple.quarantine /Applications/SIT.app</pre>
         </details>
       </div>
+      <div class="dl-card glow rv">
+        <h3><svg class="ic"><use href="#i-linux"/></svg>Linux</h3>
+        <p data-i18n="dl.lin">One file without a window: it runs on a machine that is always on, and you use it from any browser.</p>
+        <div class="dl-btns">
+          <a class="btn primary" href="https://github.com/3ks/sit/releases/latest" data-asset="linux-amd64.tar.gz"><span>x64</span><small>.tar.gz</small></a>
+          <a class="btn" href="https://github.com/3ks/sit/releases/latest" data-asset="linux-arm64.tar.gz"><span>arm64</span><small>.tar.gz</small></a>
+        </div>
+        <details>
+          <summary data-i18n="dl.lq">How do I start it?</summary>
+          <p style="margin-top:12px" data-i18n="dl.la">Unpack it, run this and scan the QR code. <code>./sit install --lan</code> keeps it running.</p>
+          <pre>./sit serve --lan</pre>
+        </details>
+      </div>
     </div>
     <div class="dl-foot rv">
-      <span><span data-i18n="dl.f1">All files, checksums and agent packages:</span> <a href="https://github.com/3ks/sit_website/releases" data-i18n="dl.f2">Releases on GitHub</a></span>
+      <span><span data-i18n="dl.f1">All files, checksums and agent packages:</span> <a href="https://github.com/3ks/sit/releases" data-i18n="dl.f2">Releases on GitHub</a></span>
       <span data-i18n="dl.f3">Servers: Linux and macOS (x64, arm64), Windows (x64).</span>
     </div>
   </div>
@@ -652,11 +775,11 @@ $ <span class="caret"></span></div>
 <footer class="foot">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="22" height="22">SIT</a>
-    <span data-i18n="ft.tag">Worktree-first, remote-native Git workstation.</span>
-    <span class="r"><a href="https://github.com/3ks/sit_website">GitHub</a><a href="https://github.com/3ks/sit_website/releases" data-i18n="ft.rel">Releases</a></span>
+    <span data-i18n="ft.tag">Your code, servers and coding agents in one window.</span>
+    <span class="r"><a href="https://github.com/3ks/sit">GitHub</a><a href="https://github.com/3ks/sit/releases" data-i18n="ft.rel">Releases</a></span>
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261116b" defer></script>
+<script src="assets/site.js?v=20261230a" defer></script>
 </body>
 </html>
